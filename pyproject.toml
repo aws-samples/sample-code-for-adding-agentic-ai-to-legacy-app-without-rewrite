@@ -1,0 +1,169 @@
+# Repo-root Python tooling configuration for the dev-only quality runner (see DEVELOPMENT.md).
+#
+# There is deliberately NO [project] table and NO [build-system] table here. That is what keeps the
+# dev tooling isolated from shippable code: with no project metadata this file cannot be installed,
+# cannot be built into a wheel, and cannot be declared as a dependency by anything. It is pure
+# configuration that `ruff` and `bandit` discover by walking up from the files they analyse.
+#
+# Scope: this configures the Python that has no packaging metadata of its own --
+#   infra/lambdas/**   (7 Lambda handlers + their tests)
+#   scripts/**         (operational AWS verification scripts)
+#
+# The two installable services each ship their own [tool.ruff] block and are NOT affected by this
+# file, because ruff uses the *nearest* configuration going up from each file:
+#   services/agent/pyproject.toml      -> select = ["E", "F", "I", "B", "UP"]
+#   services/legacy-app/pyproject.toml   -> same, plus flake8-bugbear immutable-call exemptions
+#                                         for FastAPI's Depends()/Query()/... DI markers
+# Those remain package-specific because they define each service's uv lock and exported production
+# requirements, so the runner does not edit them. The consequence is that the services lint
+# against a slightly narrower rule set (no W, no SIM) than the directories configured here. To
+# unify, add "W" and "SIM" to the two service files -- a deliberate, reversible decision recorded
+# in DEVELOPMENT.md rather than something done silently.
+
+[tool.ruff]
+# Matches the line length both services already use, so a file moving between trees is stable.
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+  ".venv",
+  ".venv-infra",
+  "build",
+  "dist",
+  "node_modules",
+  "__pycache__",
+  # Generated CDK synth output; contains vendored copies of Lambda assets (incl. their
+  # dependencies), which would otherwise be linted as if they were our source.
+  "infra/cdk.out",
+  # This runner's own report output.
+  "out",
+]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import sorting, B bugbear, UP pyupgrade, SIM simplify.
+#
+# Security ("S", flake8-bandit) is intentionally EXCLUDED: bandit runs as its own check below, and
+# enabling S here would report every finding twice under two different rule IDs.
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+# Line length is owned by `ruff format`, which is why E501 is off -- the standard formatter-plus-
+# linter pairing. Ruff's own FAQ notes that E501 still fires when a formatter is enabled, because
+# the formatter deliberately will not wrap a long comment or string literal; E501 also has no
+# autofix. Keeping it on therefore reports prose the formatter is never going to touch (166 such
+# lines here, almost all explanatory comments), which buries the findings that can be acted on.
+# `line-length` below still governs how `ruff format` wraps code.
+ignore = ["E501"]
+
+[tool.bandit]
+# Consumed via `bandit -c pyproject.toml -r <target>`, which requires bandit's TOML extra
+# (`pipx install 'bandit[toml]'`) -- without it bandit cannot read this file and silently applies
+# its defaults instead.
+exclude_dirs = [
+  "./.venv",
+  "./.venv-infra",
+  "./node_modules",
+  "./build",
+  "./dist",
+  "./__pycache__",
+  "./infra/cdk.out",
+  "./out",
+  # Test code. Asserts ARE the point of a test, so bandit's B101 (assert_used) fires on essentially
+  # every assertion and drowns out real findings -- unfiltered it reported 279 B101 hits against 2
+  # genuine ones. B101 stays ACTIVE for non-test code, where `assert` really is a problem (it is
+  # stripped under `python -O`), so this only silences the noise, not the rule.
+  #
+  # Patterns, not literal paths: bandit fnmatch-es these against the whole path, so a bare
+  # "./tests" matches only a top-level directory and misses both `infra/lambdas/tests/` and the
+  # test modules that sit next to the handlers inside Lambda asset directories. Verified that
+  # "*test_*.py" is what actually matches nested and co-located test modules.
+  "*/tests",
+  "*test_*.py",
+  "*conftest.py",
+]
+
+# ----------------------------------------------------------------------------------------------
+# pylint is NOT one of this repo's checks. `npm run checks` runs ruff for lint and format and
+# bandit for SAST (DEVELOPMENT.md), and a third Python linter in that runner would report the
+# same findings under a third set of rule IDs. This block exists because editors run pylint on
+# their own, and against this tree its defaults produce findings in the high hundreds -- nearly
+# all of them patterns chosen deliberately here and explained at the point of use. Recording the
+# decisions makes an editor agree with them, so what it does report is worth acting on.
+[tool.pylint.main]
+# Sibling imports that are correct at run time, because each of these directories is on sys.path
+# when its code runs: a Lambda asset directory is its handler's own directory, and the scripts
+# prepend a sibling's path before importing it (`scripts/steps/normalize_openapi.py` inserts
+# `scripts/verify`). Without this, pylint cannot resolve `_demo_env` or `reset_memory` and reports
+# import-error on every verify script. `source-roots` does not do this: it determines package
+# namespaces, not import resolution, so the path has to be added for real.
+init-hook = '''import sys; sys.path[:0] = [
+  "infra/lambdas/runtime/agentcore_interceptor", "scripts/verify", "scripts/steps", "scripts/session"]'''
+
+# Test code, excluded for the same reason as in [tool.bandit] above. pytest's conventions collide
+# with pylint's defaults by construction: fixtures shadow the names they inject
+# (redefined-outer-name), fakes mirror boto3's PascalCase keyword arguments (invalid-name), a test
+# reaches into the module it covers (protected-access), a fake accepts arguments it does not use
+# (unused-argument), and a test's name is its documentation (missing-function-docstring). The
+# suites themselves are the gate on test code; see DEVELOPMENT.md.
+#
+# Two things about these patterns, both found by testing them rather than reading them:
+#   * pylint matches against the path with the EXTENSION REMOVED, so a pattern ending `\.py$`
+#     never matches anything.
+#   * it matches the whole relative path when it walks a directory, but the bare file name when a
+#     file is handed to it directly, as an editor does -- hence both forms of the `test_` rule.
+ignore-paths = ['.*tests[/\\].*', '^test_.*', '.*[/\\]test_.*', '.*conftest.*']
+
+[tool.pylint.basic]
+# Module-level mutable state, not constants: the lazy-init cache every Lambda here uses so a warm
+# start reuses its client (`_ddb`, `_jwks`, `_cognito`), and the engine/session factory in the
+# legacy app. pylint classifies any module-level assignment as a constant and asks for UPPER_CASE;
+# for a module-private name that is reassigned, leading-underscore snake_case is the correct
+# spelling. This accepts both, and dunders, and nothing else.
+const-rgx = '^(_{0,2}[a-z][a-z0-9_]*|_?[A-Z][A-Z0-9_]*|__[a-z0-9_]+__)$'
+
+# pylint's defaults, plus: `customerId` is the legacy application's query parameter. It is part of
+# the OpenAPI document the Gateway turns into the `get_tickets` tool, so the argument's name is an
+# API contract rather than a style choice.
+good-names = ["i", "j", "k", "ex", "Run", "_", "customerId"]
+
+[tool.pylint."messages control"]
+disable = [
+  # Line length is owned by `ruff format`, which is why ruff's E501 is off as well (the reasoning
+  # is above, under [tool.ruff.lint]). Everything this reports is prose the formatter will not
+  # wrap.
+  "line-too-long",
+  # Deliberate at every site, and explained at each one: it breaks the plumbing <-> memory import
+  # cycle, it defers an optional or heavy dependency so a unit test never needs it, and it is the
+  # seam the agent's tests monkeypatch through (`test_agent.py` patches
+  # `strands.tools.mcp.MCPClient` and the factory picks the patch up).
+  "import-outside-toplevel",
+  # The one cycle in the tree is broken by exactly that deferred import, so it never runs.
+  "cyclic-import",
+  # The scripts prepare sys.path before importing their sibling, so the import cannot come first.
+  "wrong-import-position",
+  # Deliberate, and marked `# noqa: BLE001 -- <reason>` at each site: on the request path a broad
+  # catch is what turns an unexpected failure into a clean status for the caller instead of a
+  # stack trace, and in best-effort code (memory recall, metric emission) it is what keeps one
+  # failure from breaking a turn.
+  "broad-exception-caught",
+  # The lazy-init module cache above needs `global` to assign it.
+  "global-statement",
+  # Docstrings are editorial here: every module and every non-obvious function has one, and a
+  # route handler or an ORM model that restates its own name does not. ruff's pydocstyle ("D")
+  # rules are left unselected for the same reason.
+  "missing-module-docstring",
+  "missing-class-docstring",
+  "missing-function-docstring",
+  # Shape heuristics. A handler that validates, authorizes, writes and answers has the arguments
+  # and branches it has; splitting it to satisfy a counter would not make it clearer.
+  "too-many-arguments",
+  "too-many-positional-arguments",
+  "too-many-locals",
+  "too-many-statements",
+  "too-many-branches",
+  "too-many-return-statements",
+  "too-few-public-methods",
+  # Fires across modules on similar blocks of keyword arguments -- here, the AWS calls that two
+  # scripts legitimately make the same way.
+  "duplicate-code",
+  # The FastAPI factory pattern: `create_app()` builds a local `app` and the module exposes one.
+  "redefined-outer-name",
+]

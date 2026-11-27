@@ -1,0 +1,47 @@
+{
+  "name": "orderdesk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT-0",
+  "description": "Companion code for the AWS re:Invent 2026 code talk MAM336, Adding agentic AI to your legacy app without a rewrite",
+  "workspaces": [
+    "infra",
+    "frontends/assist",
+    "frontends/legacy-console"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "synth": "npm run synth -w infra",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "deploy": "npm run build && npm run deploy -w infra",
+    "deploy:automation": "npm run build && npm run deploy:automation -w infra",
+    "finalize": "bash scripts/steps/finalize.sh",
+    "destroy": "npm run destroy -w infra",
+    "checks": "bash scripts/quality/dev-checks.sh",
+    "checks:fix": "bash scripts/quality/dev-checks.sh --fix"
+  },
+  "//devDependencies": "Dev-only quality/security runner (see DEVELOPMENT.md). Deliberately NOT referenced by any workspace: neither infra nor the two frontends (frontends/assist, frontends/legacy-console) depend on these, and no deployment artifact (Lambda asset, container image, S3 site) is built from the repo root, so none of this ships. (cdk-nag is not here: it is an infra dependency, because the CDK app runs it on every synth.)",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-security": "4.2.1",
+    "globals": "17.14.0",
+    "prettier": "3.9.10",
+    "typescript-eslint": "8.72.2"
+  },
+  "//overrides": "Build/test transitives forced to current stable releases: glob 14 and minimatch 11 fix traversal/DoS advisories; undici 8.12.4 and zod 4.6.7 fix high-severity advisories; js-yaml 5 and test-exclude 8 replace obsolete coverage-tool pins. The glob, minimatch, js-yaml and test-exclude overrides cross parent major ranges, so build, synth, lint and all tests are the compatibility evidence.",
+  "overrides": {
+    "glob": "14.0.4",
+    "js-yaml": "5.5.0",
+    "minimatch": "11.0.7",
+    "test-exclude": "8.0.0",
+    "undici": "8.12.4",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": "^26.0.0"
+  }
+}

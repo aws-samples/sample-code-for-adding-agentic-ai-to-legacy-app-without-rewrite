@@ -1,0 +1,15 @@
+# Keep the Docker build context (and CDK asset staging copy) small: the image only needs
+# requirements.lock + app/ (see Dockerfile). Excluding the local venv/caches/tests avoids copying
+# hundreds of MB of .venv into every build/synth. `**/` matters: a bare `__pycache__/` matches only
+# the top level, and app/__pycache__ then changed the image hash after every local test run.
+.venv/
+.venv*/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+tests/
+Dockerfile
+.dockerignore

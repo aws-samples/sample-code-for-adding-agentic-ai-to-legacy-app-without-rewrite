@@ -1,0 +1,8 @@
+{
+  "region": "us-west-2",
+  "userPoolId": "us-west-2_EXAMPLE",
+  "clientId": "EXAMPLECLIENTID0000000",
+  "cognitoDomain": "https://orderdesk-111122223333.auth.us-west-2.amazoncognito.com",
+  "invokeApiUrl": "https://example.execute-api.us-west-2.amazonaws.com/chat",
+  "answerWebSocketUrl": "wss://example.execute-api.us-west-2.amazonaws.com/live"
+}

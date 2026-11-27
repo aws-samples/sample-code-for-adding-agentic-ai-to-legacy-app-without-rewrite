@@ -1,0 +1,54 @@
+# Node
+node_modules/
+npm-debug.log*
+*.tsbuildinfo
+
+# CDK
+cdk.out/
+cdk-outputs*.json
+# cdk.context.json caches account-scoped lookups (e.g. AZs); regenerated on deploy
+cdk.context.json
+*.js
+!jest.config.js
+*.d.ts
+# keep source type declarations that are committed (not generated)
+!vite-env.d.ts
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Build output (tsc/vite/hatch) — generated, never committed
+dist/
+build/
+
+# Dev-checks runner reports (scripts/quality/dev-checks.sh) — regenerated on every run
+out/
+
+# Env / secrets (never commit)
+.env
+.env.*
+*.pem
+# Public AWS RDS CA trust anchors, not a private key or credential.
+!services/legacy-app/certs/global-bundle.pem
+*.key
+*.p12
+id_rsa*
+credentials
+.aws/
+
+# OS
+.DS_Store
+
+# Local security-scan output and threat models (never committed)
+.ash/
+ash_output/
+security-scan-results/
+threat-model/
+.protoshield/

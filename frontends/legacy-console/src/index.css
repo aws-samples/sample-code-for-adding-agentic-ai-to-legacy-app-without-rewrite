@@ -1,0 +1,501 @@
+/*
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+SPDX-License-Identifier: MIT-0
+*/
+/*
+ * AnyCompany OrderDesk (Classic): a 2003 enterprise intranet, on purpose. Fixed 980px width for a
+ * 1024x768 monitor, table layout, Verdana 11px, Times New Roman headings, bevelled grey buttons.
+ * Ugly is the brief; legible and keyboard-operable are not negotiable, and every animation stops
+ * under prefers-reduced-motion (or the banner's "Pause animations" button).
+ */
+
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 11px;
+  color: #000;
+  background: #b8b8b8 repeating-conic-gradient(#c6c6c6 0 25%, #b8b8b8 0 50%) 0 0 / 4px 4px;
+}
+
+.booting {
+  margin: 12px;
+}
+
+.shell {
+  width: 980px;
+  background: #ece9d8;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+}
+
+/* --- title bar ------------------------------------------------------------------------------ */
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  color: #fff;
+  background: linear-gradient(to right, #0a246a, #3a6ea5 60%, #a6caf0);
+}
+
+.product {
+  margin: 0;
+  flex: 1;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.edition {
+  color: #ffcc00;
+}
+
+.who {
+  color: #000;
+  font-weight: bold;
+}
+
+.user {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: normal;
+}
+
+/* --- maintenance banner --------------------------------------------------------------------- */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  color: #c00;
+  font-weight: bold;
+  background: #ffffcc;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.marquee {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-text {
+  display: inline-block;
+  margin: 0;
+  padding-left: 100%;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- layout --------------------------------------------------------------------------------- */
+
+table.layout {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leftnav {
+  width: 190px;
+  padding: 10px 6px;
+  vertical-align: top;
+  background: #dfe7f5;
+  border-right: 2px ridge #a0a0a0;
+}
+
+.leftnav ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: square;
+}
+
+.leftnav li {
+  margin: 6px 0;
+}
+
+.content {
+  padding: 10px 14px 16px;
+  vertical-align: top;
+  background: #fff;
+}
+
+/* --- type ----------------------------------------------------------------------------------- */
+
+h2,
+h3 {
+  font-family: 'Times New Roman', Times, serif;
+  color: #000080;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  border-bottom: 2px groove #c0c0c0;
+}
+
+h3 {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+}
+
+.muted,
+.hint {
+  color: #666;
+}
+
+/* --- controls ------------------------------------------------------------------------------- */
+
+button {
+  padding: 2px 12px;
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 11px;
+  color: #000;
+  background: #d4d0c8;
+  border: 2px outset #f4f3ee;
+  cursor: default;
+}
+
+button:active:not(:disabled) {
+  border-style: inset;
+}
+
+button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+button.tiny {
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+button.navlink {
+  padding: 0;
+  color: #0000ee;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button.navlink[aria-current='page'] {
+  color: #551a8b;
+  font-weight: bold;
+}
+
+button.navlink:focus-visible {
+  outline-offset: 1px;
+}
+
+input[type='text'],
+select,
+textarea {
+  padding: 1px 2px;
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 11px;
+  background: #fff;
+  border: 2px inset #d4d0c8;
+}
+
+textarea {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+}
+
+fieldset {
+  margin: 8px 0;
+  border: 2px groove #c0c0c0;
+}
+
+legend {
+  font-weight: bold;
+  color: #000080;
+}
+
+/* --- the wizard ----------------------------------------------------------------------------- */
+
+.frame {
+  border: 2px outset #d4d0c8;
+  background: #ece9d8;
+}
+
+.frame-head {
+  margin: 0;
+  padding: 2px 6px;
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 12px;
+  color: #fff;
+  background: #000080;
+  border-bottom: 0;
+}
+
+.frame-body {
+  padding: 8px 10px 10px;
+}
+
+.stepbar {
+  display: flex;
+  gap: 2px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.stepbar li {
+  flex: 1;
+  padding: 2px;
+  text-align: center;
+  color: #808080;
+  background: #d4d0c8;
+  border: 2px outset #f4f3ee;
+}
+
+.stepbar li.done {
+  color: #000;
+}
+
+.stepbar li.active {
+  font-weight: bold;
+  color: #fff;
+  background: #000080;
+  border-style: inset;
+}
+
+table.kv {
+  margin: 6px 0;
+  border: 2px outset #c0c0c0;
+  border-spacing: 2px;
+  background: #fff;
+}
+
+table.kv th,
+table.kv td {
+  padding: 2px 6px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px inset #c0c0c0;
+}
+
+table.kv th {
+  width: 150px;
+  background: #e8e8e8;
+}
+
+table.kv caption {
+  font-weight: bold;
+  text-align: left;
+  color: #000080;
+}
+
+table.form td {
+  padding: 3px 4px;
+  vertical-align: top;
+}
+
+table.form td.lbl {
+  width: 190px;
+  padding-top: 5px;
+  font-weight: bold;
+}
+
+.item {
+  margin: 3px 0;
+}
+
+.btnrow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.note {
+  padding: 4px 6px;
+  background: #ffffe1;
+  border: 1px solid #000;
+}
+
+.selected {
+  padding: 4px 6px;
+  color: #000080;
+  font-weight: bold;
+  background: #e0e8ff;
+  border: 1px dashed #000080;
+}
+
+.error {
+  padding: 4px 6px;
+  color: #c00;
+  font-weight: bold;
+  background: #fff0f0;
+  border: 1px solid #c00;
+}
+
+.ok {
+  padding: 4px 6px;
+  font-size: 13px;
+  color: #006400;
+  background: #e0ffe0;
+  border: 1px solid #008000;
+}
+
+.warning {
+  padding: 4px 6px;
+  font-weight: bold;
+  color: #800000;
+  background: #fff;
+  border: 1px dotted #800000;
+}
+
+/* --- period decoration ---------------------------------------------------------------------- */
+
+.new {
+  margin-left: 4px;
+  padding: 0 2px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #f00;
+  background: #ff0;
+  border: 1px solid #f00;
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.footer {
+  padding: 6px;
+  font-size: 10px;
+  text-align: center;
+  color: #444;
+  border-top: 2px groove #c0c0c0;
+}
+
+.footer p {
+  margin: 3px 0;
+}
+
+.counter span {
+  display: inline-block;
+  width: 10px;
+  margin-right: 1px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  color: #0f0;
+  background: #000;
+}
+
+.statusbar {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: #d4d0c8;
+  border-top: 1px solid #fff;
+}
+
+.statusbar .cell {
+  padding: 1px 6px;
+  border: 1px inset #d4d0c8;
+}
+
+.statusbar .grow {
+  flex: 1;
+}
+
+.interstitial {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(128, 128, 128, 0.5);
+  cursor: wait;
+}
+
+.interstitial-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  font-weight: bold;
+  background: #d4d0c8;
+  border: 2px outset #f4f3ee;
+  box-shadow: 4px 4px 0 #404040;
+}
+
+.interstitial-box p {
+  margin: 0;
+}
+
+.hourglass {
+  animation: flip 1.6s ease-in-out infinite;
+}
+
+@keyframes flip {
+  0%,
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+/* Everything that moves stops here: the OS setting, or the banner's button. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-text,
+  .blink,
+  .hourglass {
+    animation: none;
+  }
+  .marquee-text {
+    padding-left: 0;
+    white-space: normal;
+  }
+}
+
+.motion-off .marquee-text,
+.motion-off .blink,
+.motion-off .hourglass {
+  animation: none;
+}
+
+.motion-off .marquee-text {
+  padding-left: 0;
+  white-space: normal;
+}
+
+/* The customer "pop-up": a bordered box in the page, the way the old console drew one. */
+table.kv.popup {
+  margin: 6px 0 10px;
+  border: 2px outset #c0c0c0;
+  background: #ffffe1;
+}

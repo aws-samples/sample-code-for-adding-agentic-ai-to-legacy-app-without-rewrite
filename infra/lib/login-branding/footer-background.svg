@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- No intrinsic size (see header-background.svg); the nested svg puts the origin at the centre. The
+       console's footer (App.tsx .footer, VisitorCounter). -->
+  <rect width="100%" height="100%" fill="#ece9d8"/>
+  <svg x="50%" overflow="visible">
+    <g font-family="Verdana, Geneva, Arial, sans-serif" font-size="11" fill="#444">
+      <text x="0" y="29" text-anchor="middle">Best viewed in Internet Explorer 6.0 at 1024x768</text>
+      <text x="24" y="44" text-anchor="end">You are visitor number</text>
+      <text x="0" y="59" text-anchor="middle">© 2003 AnyCompany, Inc. All rights reserved. For internal use only.</text>
+    </g>
+    <g font-family="'Courier New', Courier, monospace" font-size="10" font-weight="bold" fill="#00ff00"
+       text-anchor="middle">
+      <rect x="28" y="34" width="10" height="12" fill="#000"/><text x="33" y="44">0</text>
+      <rect x="39" y="34" width="10" height="12" fill="#000"/><text x="44" y="44">0</text>
+      <rect x="50" y="34" width="10" height="12" fill="#000"/><text x="55" y="44">4</text>
+      <rect x="61" y="34" width="10" height="12" fill="#000"/><text x="66" y="44">8</text>
+      <rect x="72" y="34" width="10" height="12" fill="#000"/><text x="77" y="44">2</text>
+      <rect x="83" y="34" width="10" height="12" fill="#000"/><text x="88" y="44">1</text>
+      <rect x="94" y="34" width="10" height="12" fill="#000"/><text x="99" y="44">3</text>
+    </g>
+  </svg>
+</svg>

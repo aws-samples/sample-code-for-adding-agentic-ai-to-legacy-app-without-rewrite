@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <!-- No intrinsic size, so cover paints it 1:1: the console's 4px dither (index.css body). -->
+  <defs>
+    <pattern id="p" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#b8b8b8"/>
+      <rect x="2" width="2" height="2" fill="#c6c6c6"/>
+      <rect y="2" width="2" height="2" fill="#c6c6c6"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#p)"/>
+</svg>

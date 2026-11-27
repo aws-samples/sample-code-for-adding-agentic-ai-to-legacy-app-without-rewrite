@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40">
+  <!-- Transparent on purpose. Cognito caps header and footer logos at 160px wide, too small for the
+       console's banner and footer, so those are drawn in the background images; this keeps the bars'
+       height. Logos must be between 1:1 and 4:1, width to height. -->
+</svg>

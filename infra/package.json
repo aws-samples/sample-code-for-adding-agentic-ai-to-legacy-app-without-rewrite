@@ -1,0 +1,33 @@
+{
+  "name": "@orderdesk/infra",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT-0",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy --all --require-approval broadening",
+    "deploy:automation": "cdk deploy --all --require-approval never",
+    "destroy": "cdk destroy --all --force",
+    "test": "jest --passWithNoTests",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.276.0",
+    "cdk-nag": "2.38.2",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "26.6.6",
+    "aws-cdk": "2.1148.0",
+    "eslint": "10.14.0",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "ts-node": "10.9.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2"
+  }
+}

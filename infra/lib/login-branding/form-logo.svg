@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" shape-rendering="crispEdges">
+  <rect x="0.5" y="0.5" width="239" height="59" fill="#fff" stroke="#800000" stroke-dasharray="1 1"/>
+  <g font-family="Verdana, Geneva, Arial, sans-serif" font-size="10" font-weight="bold" fill="#800000" text-anchor="middle">
+    <text x="120" y="14">WARNING: This is a private</text>
+    <text x="120" y="27">computer system. Unauthorized</text>
+    <text x="120" y="40">access is prohibited and may</text>
+    <text x="120" y="53">be monitored.</text>
+  </g>
+</svg>

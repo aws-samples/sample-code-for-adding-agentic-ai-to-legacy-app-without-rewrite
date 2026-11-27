@@ -1,0 +1,11 @@
+# Dependencies for the scripts/ helpers (verify_*.py, reset_memory.py), so they can run in their
+# own self-contained venv, independent of the agent venv. Versions match services/agent for
+# consistency (boto3 needs to be recent enough for the bedrock-agentcore / -control clients; the
+# mcp streamable-HTTP client is used by verify_gateway_relay.py, verify_idempotency.py and
+# list_gateway_tools.py; httpx by the HTTP verify scripts).
+boto3==1.44.0
+httpx==0.28.1
+# Match the current MCP release supported by Strands 1.64.
+mcp==2.3.0
+# The answer socket's client (verify_answer_socket.py); already in the agent venv via bedrock-agentcore.
+websockets==17.4

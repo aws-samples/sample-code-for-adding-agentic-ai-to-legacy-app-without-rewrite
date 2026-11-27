@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Generated build output (tsc / vite / hatch / setuptools)
+dist/
+build/
+*.egg-info/
+
+# CDK synth output and deploy-time artifacts
+cdk.out/
+cdk-outputs*.json
+cdk.context.json
+
+# The quality runner's report output (git-ignored, regenerated every run)
+out/
+
+# Python virtualenvs and tool caches
+.venv/
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Tool-generated lockfile
+package-lock.json
+
+# Generated type declarations
+*.d.ts
+
+# The standard aws-samples repository files, kept exactly as the template ships them
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md
